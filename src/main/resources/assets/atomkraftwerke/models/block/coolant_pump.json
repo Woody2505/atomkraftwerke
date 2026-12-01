@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "atomkraftwerke:block/coolant_pump_front",
+    "side": "atomkraftwerke:block/coolant_pump_side",
+    "top": "atomkraftwerke:block/coolant_pump_top"
+  }
+}

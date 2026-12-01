@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    "atomkraftwerke:reactor_vessel_casing",
+    "atomkraftwerke:fuel_assembly",
+    "atomkraftwerke:control_rod_drive",
+    "atomkraftwerke:reactor_controller",
+    "atomkraftwerke:coolant_pump",
+    "atomkraftwerke:pressurizer",
+    "atomkraftwerke:steam_generator",
+    "atomkraftwerke:turbine",
+    "atomkraftwerke:generator",
+    "atomkraftwerke:condenser",
+    "atomkraftwerke:cooling_water_pump",
+    "atomkraftwerke:pipe",
+    "atomkraftwerke:insulated_pipe",
+    "atomkraftwerke:monitor",
+    "atomkraftwerke:control_desk"
+  ]
+}

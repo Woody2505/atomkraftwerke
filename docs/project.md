@@ -1506,8 +1506,8 @@ Das MVP ist der kleinste Stand, mit dem das Schulvideo vollständig gedreht werd
 | E4 | **Mappings** | **entschieden: offizielle Mojang-Mappings** (Minecraft 26.x ist nicht mehr obfuskiert, Yarn gibt es dafür nicht) | M0 |
 | E5 | **Mod-ID, Maven-Gruppe, Basispaket** | **entschieden:** Mod-ID `atomkraftwerke`, Maven-Gruppe `dev.dcgn`, Basispaket `dev.dcgn.atomkraftwerke` | M0 |
 | E6 | **Lizenz** | **entschieden: MIT** (siehe `LICENSE`); Assets können später getrennt lizenziert werden | Veröffentlichung |
-| E7 | Rendering-Technik der Monitore | A, B oder Kombination (siehe [7.4](#74-rendering-techniken)) | M3 |
-| E8 | Virtuelle Auflösung pro Monitorblock | z. B. 64 oder 128 Pixel | M3 |
+| E7 | Rendering-Technik der Monitore | **entschieden: A** (direktes Zeichnen, Inhalt zwischengespeichert; siehe [umsetzung.md](umsetzung.md)) | M3 |
+| E8 | Virtuelle Auflösung pro Monitorblock | **entschieden: 64 Pixel** | M3 |
 | E9 | Anlagen-Zuordnung | **entschieden: eine Anlage pro Welt** (siehe [11.6](#116-zuordnung-zur-anlage)) | M2 |
 | E10 | Simulation bei ungeladenem Anlagen-Chunk | weiterlaufen (Vorschlag) oder pausieren | M5 |
 | E11 | Berechtigungen für Bedienung | alle Spieler oder nur Operatoren | M4 |

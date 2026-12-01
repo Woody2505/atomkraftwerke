@@ -1,0 +1,13 @@
+{
+	"schemaVersion": 1,
+	"id": "atomkraftwerke-gametest",
+	"version": "1.0.0",
+	"name": "Atomkraftwerke Gametests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-client-gametest": ["dev.dcgn.atomkraftwerke.gametest.ScreenshotGameTest"]
+	},
+	"depends": {
+		"atomkraftwerke": "*"
+	}
+}

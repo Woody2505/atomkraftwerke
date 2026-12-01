@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "atomkraftwerke:block/pipe"
+    },
+    "axis=z": {
+      "model": "atomkraftwerke:block/pipe",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "atomkraftwerke:block/pipe",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

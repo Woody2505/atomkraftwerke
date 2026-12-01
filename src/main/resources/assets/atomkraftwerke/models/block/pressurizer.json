@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "atomkraftwerke:block/pressurizer",
+    "end": "atomkraftwerke:block/reactor_vessel_casing"
+  }
+}
