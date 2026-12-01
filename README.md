@@ -3,10 +3,10 @@
 **Eine Fabric-Mod für Minecraft Java Edition, die die Funktionsweise eines Druckwasserreaktors interaktiv und didaktisch vereinfacht simuliert.**
 
 ![Status](https://img.shields.io/badge/Status-Planungsphase-lightgrey)
-![Minecraft](https://img.shields.io/badge/Minecraft-Version%20offen-lightgrey)
+![Minecraft](https://img.shields.io/badge/Minecraft-26.1.2-green)
 ![Loader](https://img.shields.io/badge/Loader-Fabric-blue)
-![Java](https://img.shields.io/badge/Java-Version%20offen-lightgrey)
-![Lizenz](https://img.shields.io/badge/Lizenz-offen-lightgrey)
+![Java](https://img.shields.io/badge/Java-25-orange)
+![Lizenz](https://img.shields.io/badge/Lizenz-MIT-blue)
 
 <!-- Platzhalter: Build-, Release- und Download-Badges ergänzen, sobald CI und Veröffentlichungen existieren. -->
 
@@ -28,11 +28,11 @@ Die Mod entsteht im Rahmen eines **Chemie-Schulprojekts der 9. Klasse** und begl
 
 | Bereich | Technologie | Stand |
 |---|---|---|
-| Spiel | Minecraft Java Edition | Version **offen** |
-| Mod-Loader | Fabric Loader | Version **offen** |
-| Schnittstelle | Fabric API | Version **offen** |
-| Sprache | Java | Version **offen** (richtet sich nach der Minecraft-Version) |
-| Build | Gradle (mit Fabric Loom) | Version **offen** |
+| Spiel | Minecraft Java Edition | **26.1.2** |
+| Mod-Loader | Fabric Loader | **0.20.1** |
+| Schnittstelle | Fabric API | **0.155.3+26.1.2** |
+| Sprache | Java | **25** (offizielle Mojang-Mappings) |
+| Build | Gradle (mit Fabric Loom) | Gradle **9.8.0**, Loom **1.19.6** |
 | 3D-Modelle | Blockbench | – |
 | Grafische Assets (optional) | ResourcePack.ai | optional |
 | Entwicklung | Claude Code mit Claude Opus 5.5 | – |
@@ -121,11 +121,11 @@ cd atomkraftwerke
 | Punkt | Stand |
 |---|---|
 | Projektdokumentation | in Arbeit |
-| Fabric-Projekt | nicht angelegt |
-| Quellcode | nicht vorhanden |
+| Fabric-Projekt | Grundgerüst (M0) angelegt, baut |
+| Quellcode | nur Mod-Einstiegspunkt |
 | Assets (Texturen, Modelle, Sounds) | nicht vorhanden |
 | Veröffentlichung | keine |
-| Minecraft-/Fabric-Version | **offene Entscheidung** |
+| Minecraft-/Fabric-Version | **26.1.2** (entschieden) |
 
 Alle offenen technischen Entscheidungen sind in der [Projektspezifikation](docs/project.md#18-offene-technische-entscheidungen) gesammelt.
 
@@ -143,9 +143,7 @@ Für die eigene Entwicklung gilt:
 
 ## Lizenz
 
-**Noch offen.** Für dieses Repository wurde noch keine Lizenz festgelegt. Bis dahin gelten die gesetzlichen Standardregeln des Urheberrechts.
-
-<!-- Platzhalter: Lizenz wählen, LICENSE-Datei anlegen und diesen Abschnitt sowie das Lizenz-Badge aktualisieren. -->
+Dieses Projekt steht unter der [MIT-Lizenz](LICENSE).
 
 ## Schulischer und didaktischer Zweck
 

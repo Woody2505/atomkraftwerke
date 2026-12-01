@@ -1500,15 +1500,15 @@ Das MVP ist der kleinste Stand, mit dem das Schulvideo vollständig gedreht werd
 
 | Nr. | Entscheidung | Optionen / Hinweise | Benötigt für |
 |---|---|---|---|
-| E1 | **Minecraft-Version** | noch nicht festgelegt; bestimmt alle weiteren Versionen und die Rendering-Schnittstellen | M0 |
-| E2 | **Fabric-Loader- und Fabric-API-Version** | passend zu E1 | M0 |
-| E3 | **Java-Version** | ergibt sich aus E1 | M0 |
-| E4 | **Mappings** | Yarn oder offizielle Mojang-Mappings; beeinflusst Klassennamen in Code und Doku | M0 |
-| E5 | **Mod-ID, Maven-Gruppe, Basispaket** | Vorschlag Mod-ID `atomkraftwerke`; Gruppe offen | M0 |
-| E6 | **Lizenz** | noch nicht festgelegt; betrifft auch Assets | Veröffentlichung |
+| E1 | **Minecraft-Version** | **entschieden: 26.1.2**; bestimmt alle weiteren Versionen und die Rendering-Schnittstellen | M0 |
+| E2 | **Fabric-Loader- und Fabric-API-Version** | **entschieden:** Loader 0.20.1, Fabric API 0.155.3+26.1.2, Fabric Loom 1.19.6, Gradle 9.8.0 | M0 |
+| E3 | **Java-Version** | **entschieden: Java 25** (ergibt sich aus E1) | M0 |
+| E4 | **Mappings** | **entschieden: offizielle Mojang-Mappings** (Minecraft 26.x ist nicht mehr obfuskiert, Yarn gibt es dafür nicht) | M0 |
+| E5 | **Mod-ID, Maven-Gruppe, Basispaket** | **entschieden:** Mod-ID `atomkraftwerke`, Maven-Gruppe `dev.dcgn`, Basispaket `dev.dcgn.atomkraftwerke` | M0 |
+| E6 | **Lizenz** | **entschieden: MIT** (siehe `LICENSE`); Assets können später getrennt lizenziert werden | Veröffentlichung |
 | E7 | Rendering-Technik der Monitore | A, B oder Kombination (siehe [7.4](#74-rendering-techniken)) | M3 |
 | E8 | Virtuelle Auflösung pro Monitorblock | z. B. 64 oder 128 Pixel | M3 |
-| E9 | Anlagen-Zuordnung | eine Anlage pro Welt, Werkzeug oder automatisch (siehe [11.6](#116-zuordnung-zur-anlage)) | M2 |
+| E9 | Anlagen-Zuordnung | **entschieden: eine Anlage pro Welt** (siehe [11.6](#116-zuordnung-zur-anlage)) | M2 |
 | E10 | Simulation bei ungeladenem Anlagen-Chunk | weiterlaufen (Vorschlag) oder pausieren | M5 |
 | E11 | Berechtigungen für Bedienung | alle Spieler oder nur Operatoren | M4 |
 | E12 | Konfigurationsformat | eigene JSON-Datei ohne Zusatzbibliothek (Vorschlag) oder optionale Konfigurationsbibliothek | M1 |
