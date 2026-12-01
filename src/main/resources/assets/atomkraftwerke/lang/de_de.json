@@ -1,0 +1,18 @@
+{
+  "block.atomkraftwerke.reactor_vessel_casing": "Reaktordruckbehälter-Hülle",
+  "block.atomkraftwerke.fuel_assembly": "Brennelement",
+  "block.atomkraftwerke.control_rod_drive": "Steuerstabantrieb",
+  "block.atomkraftwerke.reactor_controller": "Reaktordruckbehälter-Controller",
+  "block.atomkraftwerke.coolant_pump": "Hauptkühlmittelpumpe",
+  "block.atomkraftwerke.pressurizer": "Druckhalter",
+  "block.atomkraftwerke.steam_generator": "Dampferzeuger",
+  "block.atomkraftwerke.turbine": "Turbine",
+  "block.atomkraftwerke.generator": "Generator",
+  "block.atomkraftwerke.condenser": "Kondensator",
+  "block.atomkraftwerke.cooling_water_pump": "Kühlwasserpumpe",
+  "block.atomkraftwerke.pipe": "Rohrleitung",
+  "block.atomkraftwerke.insulated_pipe": "Isolierte Rohrleitung",
+  "block.atomkraftwerke.monitor": "Monitor",
+  "block.atomkraftwerke.control_desk": "Bedienpult",
+  "itemGroup.atomkraftwerke": "Atomkraftwerke"
+}

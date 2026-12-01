@@ -1,0 +1,20 @@
+package dev.dcgn.atomkraftwerke.simulation;
+
+/** Bedienhandlungen und Operator-Befehle (siehe docs/project.md, Abschnitt 9.5). */
+public enum CommandType {
+	ROD_INSERT_STEP,
+	ROD_WITHDRAW_STEP,
+	ROD_SET_TARGET,
+	SCRAM_TRIGGER,
+	SCRAM_RESET,
+	PRIMARY_PUMP_START,
+	PRIMARY_PUMP_STOP,
+	PRIMARY_PUMP_TRIP,
+	PRIMARY_PUMP_SET_SPEED,
+	COOLING_PUMP_START,
+	COOLING_PUMP_STOP,
+	ALARM_ACKNOWLEDGE,
+	ALARM_ACKNOWLEDGE_ALL,
+	SET_TIME_SCALE,
+	SCENARIO
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "atomkraftwerke:block/fuel_assembly",
+    "end": "atomkraftwerke:block/fuel_assembly_top"
+  }
+}

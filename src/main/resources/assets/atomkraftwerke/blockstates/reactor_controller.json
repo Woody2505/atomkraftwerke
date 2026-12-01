@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,formed=false": {
+      "model": "atomkraftwerke:block/reactor_controller"
+    },
+    "facing=east,formed=false": {
+      "model": "atomkraftwerke:block/reactor_controller",
+      "y": 90
+    },
+    "facing=south,formed=false": {
+      "model": "atomkraftwerke:block/reactor_controller",
+      "y": 180
+    },
+    "facing=west,formed=false": {
+      "model": "atomkraftwerke:block/reactor_controller",
+      "y": 270
+    },
+    "facing=north,formed=true": {
+      "model": "atomkraftwerke:block/reactor_controller_formed"
+    },
+    "facing=east,formed=true": {
+      "model": "atomkraftwerke:block/reactor_controller_formed",
+      "y": 90
+    },
+    "facing=south,formed=true": {
+      "model": "atomkraftwerke:block/reactor_controller_formed",
+      "y": 180
+    },
+    "facing=west,formed=true": {
+      "model": "atomkraftwerke:block/reactor_controller_formed",
+      "y": 270
+    }
+  }
+}

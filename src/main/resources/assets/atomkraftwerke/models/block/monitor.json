@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "atomkraftwerke:block/monitor_front",
+    "side": "atomkraftwerke:block/monitor_side",
+    "top": "atomkraftwerke:block/monitor_side"
+  }
+}

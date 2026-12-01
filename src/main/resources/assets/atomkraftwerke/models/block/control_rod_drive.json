@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "atomkraftwerke:block/control_rod_drive",
+    "end": "atomkraftwerke:block/control_rod_drive_top"
+  }
+}

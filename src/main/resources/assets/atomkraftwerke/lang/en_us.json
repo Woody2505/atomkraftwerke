@@ -1,0 +1,18 @@
+{
+  "block.atomkraftwerke.reactor_vessel_casing": "Reactor Pressure Vessel Casing",
+  "block.atomkraftwerke.fuel_assembly": "Fuel Assembly",
+  "block.atomkraftwerke.control_rod_drive": "Control Rod Drive",
+  "block.atomkraftwerke.reactor_controller": "Reactor Pressure Vessel Controller",
+  "block.atomkraftwerke.coolant_pump": "Reactor Coolant Pump",
+  "block.atomkraftwerke.pressurizer": "Pressurizer",
+  "block.atomkraftwerke.steam_generator": "Steam Generator",
+  "block.atomkraftwerke.turbine": "Turbine",
+  "block.atomkraftwerke.generator": "Generator",
+  "block.atomkraftwerke.condenser": "Condenser",
+  "block.atomkraftwerke.cooling_water_pump": "Cooling Water Pump",
+  "block.atomkraftwerke.pipe": "Pipe",
+  "block.atomkraftwerke.insulated_pipe": "Insulated Pipe",
+  "block.atomkraftwerke.monitor": "Monitor",
+  "block.atomkraftwerke.control_desk": "Control Desk",
+  "itemGroup.atomkraftwerke": "Nuclear Power Plants"
+}

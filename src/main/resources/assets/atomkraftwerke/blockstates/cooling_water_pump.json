@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "atomkraftwerke:block/cooling_water_pump"
+    },
+    "facing=east": {
+      "model": "atomkraftwerke:block/cooling_water_pump",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "atomkraftwerke:block/cooling_water_pump",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "atomkraftwerke:block/cooling_water_pump",
+      "y": 270
+    }
+  }
+}

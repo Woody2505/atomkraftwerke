@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "atomkraftwerke:block/steam_generator",
+    "end": "atomkraftwerke:block/pressurizer"
+  }
+}

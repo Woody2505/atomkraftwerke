@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "atomkraftwerke:block/reactor_vessel_casing"
+    }
+  }
+}

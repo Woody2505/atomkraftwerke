@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "atomkraftwerke:block/reactor_controller_front_on",
+    "side": "atomkraftwerke:block/reactor_vessel_casing",
+    "top": "atomkraftwerke:block/reactor_vessel_casing"
+  }
+}

@@ -2,7 +2,7 @@
 
 **Eine Fabric-Mod für Minecraft Java Edition, die die Funktionsweise eines Druckwasserreaktors interaktiv und didaktisch vereinfacht simuliert.**
 
-![Status](https://img.shields.io/badge/Status-Planungsphase-lightgrey)
+![Status](https://img.shields.io/badge/Status-in%20Entwicklung-yellow)
 ![Minecraft](https://img.shields.io/badge/Minecraft-26.1.2-green)
 ![Loader](https://img.shields.io/badge/Loader-Fabric-blue)
 ![Java](https://img.shields.io/badge/Java-25-orange)
@@ -11,7 +11,7 @@
 <!-- Platzhalter: Build-, Release- und Download-Badges ergänzen, sobald CI und Veröffentlichungen existieren. -->
 
 > [!NOTE]
-> Das Projekt befindet sich in der **Planungsphase**. Es gibt noch keinen Quellcode, keinen Build und keine Veröffentlichung. Alle hier beschriebenen Funktionen sind **geplant**, nicht umgesetzt.
+> Das Projekt ist **in Entwicklung**. Simulationskern, Maschinenblöcke und Monitore (M1 bis M3) sind umgesetzt; Bedienkonsolen, Multiplayer-Feinschliff und Veröffentlichung folgen. Den aktuellen Stand und die Bedienung über den Befehl `/akw` beschreibt [docs/umsetzung.md](docs/umsetzung.md).
 
 ---
 
@@ -86,10 +86,10 @@ Vermieden werden übermäßige Farbverläufe, Neon-Effekte, Hologramme und unnö
 
 | Meilenstein | Inhalt | Status |
 |---|---|---|
-| **M0** – Projektgrundlage | Fabric-Projekt, Registrierungen, Entwicklungsumgebung | geplant |
-| **M1** – Simulationskern | Reaktorzustand, Kernspaltungsmodell, Wärme, Kühlkreisläufe, Energieumwandlung | geplant |
-| **M2** – Physische Maschinen | Blöcke, Block Entities, 3D-Modelle, Multiblock-Strukturen | geplant |
-| **M3** – Bildschirm-Rendering | Monitorblöcke, World-Space-Rendering, Dashboards, Live-Messwerte | geplant |
+| **M0** – Projektgrundlage | Fabric-Projekt, Registrierungen, Entwicklungsumgebung | erledigt |
+| **M1** – Simulationskern | Reaktorzustand, Kernspaltungsmodell, Wärme, Kühlkreisläufe, Energieumwandlung | erledigt |
+| **M2** – Physische Maschinen | Blöcke, Block Entities, 3D-Modelle, Multiblock-Strukturen | erledigt (MVP) |
+| **M3** – Bildschirm-Rendering | Monitorblöcke, World-Space-Rendering, Dashboards, Live-Messwerte | erledigt |
 | **M4** – Leitwarte | Bedienkonsolen, Interaktionen, Alarmmanagement, Notabschaltung | geplant |
 | **M5** – Multiplayer | Serverzustand, Synchronisierung, Speicherung, Multiplayer-Tests | geplant |
 | **M6** – Fertigstellung | Optimierung, visuelle Überarbeitung, Tests, Videoproduktion | geplant |
@@ -121,9 +121,9 @@ cd atomkraftwerke
 | Punkt | Stand |
 |---|---|
 | Projektdokumentation | in Arbeit |
-| Fabric-Projekt | Grundgerüst (M0) angelegt, baut |
-| Quellcode | nur Mod-Einstiegspunkt |
-| Assets (Texturen, Modelle, Sounds) | nicht vorhanden |
+| Fabric-Projekt | baut, Unit-Tests und Client-Gametest mit Screenshots |
+| Quellcode | Simulationskern, Blöcke, Multiblock, Monitore, Befehl `/akw` |
+| Assets (Texturen, Modelle, Sounds) | erste Texturen und Modelle, keine Sounds |
 | Veröffentlichung | keine |
 | Minecraft-/Fabric-Version | **26.1.2** (entschieden) |
 

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "atomkraftwerke:block/generator_front",
+    "side": "atomkraftwerke:block/generator_side",
+    "top": "atomkraftwerke:block/generator_top"
+  }
+}

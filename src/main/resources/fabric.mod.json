@@ -7,7 +7,12 @@
 	"license": "MIT",
 	"environment": "*",
 	"entrypoints": {
-		"main": ["dev.dcgn.atomkraftwerke.Atomkraftwerke"]
+		"main": [
+			"dev.dcgn.atomkraftwerke.Atomkraftwerke"
+		],
+		"client": [
+			"dev.dcgn.atomkraftwerke.client.AtomkraftwerkeClient"
+		]
 	},
 	"depends": {
 		"fabricloader": ">=0.20.1",

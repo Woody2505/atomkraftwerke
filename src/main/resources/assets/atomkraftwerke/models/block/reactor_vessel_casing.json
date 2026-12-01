@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "atomkraftwerke:block/reactor_vessel_casing"
+  }
+}
