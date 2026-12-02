@@ -1,6 +1,7 @@
 package dev.dcgn.atomkraftwerke.registry;
 
 import dev.dcgn.atomkraftwerke.Atomkraftwerke;
+import dev.dcgn.atomkraftwerke.blocks.ControlDeskBlock;
 import dev.dcgn.atomkraftwerke.blocks.MachineBlock;
 import dev.dcgn.atomkraftwerke.blocks.MonitorBlock;
 import dev.dcgn.atomkraftwerke.blocks.PipeBlock;
@@ -41,7 +42,7 @@ public final class ModBlocks {
 	public static final Block INSULATED_PIPE = register("insulated_pipe", PipeBlock::new, metal(MapColor.SNOW).noOcclusion());
 	public static final Block MONITOR = register("monitor", MonitorBlock::new,
 			BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(1.5f).sound(SoundType.METAL));
-	public static final Block CONTROL_DESK = register("control_desk", MachineBlock::new, metal(MapColor.COLOR_GRAY));
+	public static final Block CONTROL_DESK = register("control_desk", ControlDeskBlock::new, metal(MapColor.COLOR_GRAY));
 
 	private ModBlocks() {
 	}
