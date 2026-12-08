@@ -1,10 +1,14 @@
 package dev.dcgn.atomkraftwerke.client;
 
+import dev.dcgn.atomkraftwerke.alarms.AlarmSeverity;
 import dev.dcgn.atomkraftwerke.networking.PlantHistoryPayload;
 import dev.dcgn.atomkraftwerke.simulation.Measurement;
 import dev.dcgn.atomkraftwerke.simulation.PlantSnapshot;
 import dev.dcgn.atomkraftwerke.simulation.SimulationEngine;
 import dev.dcgn.atomkraftwerke.simulation.TrendHistory;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.sounds.SoundEvents;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -17,6 +21,7 @@ public final class ClientPlantCache {
 	private static final TrendHistory[] TRENDS = new TrendHistory[SimulationEngine.TREND_MEASUREMENTS.length];
 	private static double nextSampleTime = -1;
 	private static long version;
+	private static @Nullable AlarmSeverity lastHeardSeverity;
 
 	static {
 		for (int i = 0; i < TRENDS.length; i++) {
@@ -34,6 +39,7 @@ public final class ClientPlantCache {
 		if (current != null && snapshot.simulationTime() + 1e-6 < current.simulationTime()) {
 			// Zeitsprung rückwärts (neue Welt): Verlauf verwerfen.
 			clearTrends();
+			lastHeardSeverity = null;
 		}
 		previous = current;
 		current = snapshot;
@@ -43,7 +49,35 @@ public final class ClientPlantCache {
 			}
 			nextSampleTime = Math.floor(snapshot.simulationTime()) + 1.0;
 		}
+		playSeverityCue(snapshot.overallSeverity());
 		version++;
+	}
+
+	/**
+	 * Kurzer Hinweis-Sound, wenn der Gesamtstatus auf CRITICAL oder SHUTDOWN springt (M6).
+	 * Nutzt Vanilla-Sounds, damit keine eigenen Sound-Assets nötig sind.
+	 */
+	private static void playSeverityCue(AlarmSeverity severity) {
+		if (severity == lastHeardSeverity) {
+			return;
+		}
+		AlarmSeverity previous = lastHeardSeverity;
+		lastHeardSeverity = severity;
+		if (previous == null) {
+			return; // kein Sound beim ersten Snapshot / Welt betreten
+		}
+		boolean escalate = (severity == AlarmSeverity.CRITICAL || severity == AlarmSeverity.SHUTDOWN)
+				&& previous.ordinal() < severity.ordinal();
+		if (!escalate) {
+			return;
+		}
+		Minecraft mc = Minecraft.getInstance();
+		if (mc.player == null) {
+			return;
+		}
+		mc.getSoundManager().play(SimpleSoundInstance.forUI(
+				severity == AlarmSeverity.SHUTDOWN ? SoundEvents.BELL_BLOCK : SoundEvents.NOTE_BLOCK_PLING,
+				1.0f));
 	}
 
 	public static void acceptHistory(PlantHistoryPayload payload) {
@@ -67,6 +101,7 @@ public final class ClientPlantCache {
 		current = null;
 		previous = null;
 		clearTrends();
+		lastHeardSeverity = null;
 		version++;
 	}
 
