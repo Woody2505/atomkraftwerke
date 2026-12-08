@@ -1,6 +1,6 @@
-# Umsetzungsstand M1 bis M3
+# Umsetzungsstand M1 bis M4
 
-Diese Datei beschreibt, was in den Meilensteinen M1 (Simulationskern), M2 (Physische Maschinen) und M3 (Bildschirm-Rendering) umgesetzt wurde und wo die Umsetzung bewusst von der [Projektspezifikation](project.md) abweicht. Die Spezifikation bleibt die Referenz für die Ziele.
+Diese Datei beschreibt, was in den Meilensteinen M1 (Simulationskern), M2 (Physische Maschinen), M3 (Bildschirm-Rendering) und M4 (Leitwarte) umgesetzt wurde und wo die Umsetzung bewusst von der [Projektspezifikation](project.md) abweicht. Die Spezifikation bleibt die Referenz für die Ziele.
 
 ## Überblick
 
@@ -10,10 +10,29 @@ Diese Datei beschreibt, was in den Meilensteinen M1 (Simulationskern), M2 (Physi
 | M1 Simulationskern | abgeschlossen, 26 Unit-Tests (mit Alarmen und Zahlenformat) | `simulation`, `reactor`, `cooling`, `energy`, `alarms` |
 | M2 Physische Maschinen | abgeschlossen (MVP-Umfang) | `registry`, `blocks`, `blockentity`, `multiblock`, `simulation.server` |
 | M3 Bildschirm-Rendering | abgeschlossen (alle sieben Bildschirmtypen) | `monitors`, `networking`, `client.rendering`, `client.screens` |
+| M4 Leitwarte | abgeschlossen (MVP) | `ControlDeskBlock`, `ControlActionPayload`, `CommandType`, `ControlCommand` |
 
 ## Bedienung im Spiel
 
-Bis zur Leitwarte in M4 wird die Anlage über den Operator-Befehl `/akw` bedient.
+### Bedienpult (Leitwarte)
+
+Rechtsklick auf die Oberseite eines Bedienpults steuert die Anlage. Die Trefferzonen (von vorne gesehen):
+
+| Zone | Normal | Schleichen |
+|---|---|---|
+| links vorne | Steuerstäbe einfahren | Steuerstäbe ausfahren |
+| mitte vorne | alle Alarme quittieren | – |
+| rechts vorne | Notabschaltung auslösen | Notabschaltung zurücksetzen |
+| links/mitte hinten | Hauptkühlmittelpumpe Start | Hauptkühlmittelpumpe Stopp |
+| rechts hinten | Kühlwasserpumpe Start | Kühlwasserpumpe Stopp |
+
+Seitenklick: Steuerstäbe einfahren; mit Schleichen: Alarme quittieren.
+
+Der Server prüft Entfernung, Blocktyp und zulässige Aktion und stellt gültige Befehle in die Simulationswarteschlange.
+
+### Operator-Befehl `/akw`
+
+Zusätzlich bleibt der Operator-Befehl für Video und Tests verfügbar:
 
 | Befehl | Wirkung |
 |---|---|
@@ -62,6 +81,13 @@ Diagnose: `./gradlew trace -PtraceArgs="TEMPERATURE_RISE 300 20"` gibt den Verla
 - Der Bildschirminhalt wird nur neu aufgebaut, wenn ein neuer Snapshot eintrifft, sich die Wand ändert oder die Blinkphase eines unquittierten kritischen Alarms wechselt. Eine Interpolation zwischen Snapshots ist noch nicht umgesetzt; Werte springen mit etwa 4 Hz.
 - Ab 48 Blöcken Entfernung wird nur noch eine vereinfachte Fläche ohne Text gezeichnet (Detailstufe).
 - Monitorwände werden ohne Sichtbarkeitsprüfung pro Abschnitt gezeichnet, damit eine Wand nicht verschwindet, wenn nur ihr Master-Block außerhalb des Bildes liegt.
+
+### Leitwarte / Bedienung (Abschnitt 9)
+
+- Ein einheitlicher `ControlDeskBlock` statt mehrerer spezialisierter Konsolenblöcke. Trefferzonen auf der Oberseite decken Steuerstäbe, Notabschaltung, Quittierung und Pumpen ab (MVP).
+- Keine separate Schutzkappe mit zwei Klicks: Notabschaltung und Rücksetzen liegen auf derselben Zone (Normal vs. Schleichen). Für das Schulvideo reicht das; eine echte Schutzkappe wäre eine spätere Verfeinerung.
+- Pumpenstart/-stopp auf dem Pult wirkt auf Pumpe 1 (Index 0). Einzelpumpen 1–4 bleiben über `/akw pumpe` erreichbar.
+- Alle Bedienhandlungen laufen über `ControlActionPayload` → serverseitige Prüfung → `PlantManager.submit` → Simulationsschritt.
 
 ### Multiplayer (Abschnitt 12)
 
