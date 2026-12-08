@@ -25,7 +25,7 @@ import java.util.Set;
 
 /**
  * Verbindet Simulationskern und Minecraft: hält die (einzige) Anlage der Welt, ruft die Simulation
- * im Server-Tick auf, speichert den Zustand und verteilt Snapshots (siehe docs/project.md, Abschnitt 14.3).
+ * im Server-Tick auf, speichert den Zustand und verteilt Snapshots (docs/project.md Abschnitt 12, M5).
  */
 public final class PlantManager {
 	/** Eine Anlage pro Welt (Entscheidung E9); das Datenmodell trägt trotzdem eine Anlagen-ID. */
@@ -33,6 +33,12 @@ public final class PlantManager {
 	private static final int SIMULATION_INTERVAL_TICKS = 2;
 	private static final int SNAPSHOT_INTERVAL_TICKS = 5;
 	private static final int SAVE_INTERVAL_TICKS = 20;
+	/**
+	 * Maximale Entfernung (Blöcke) für periodische Snapshots. Spieler weiter weg bekommen
+	 * nur beim Betreten der Welt den Initial-Snapshot und History (M5).
+	 */
+	public static final double SYNC_RANGE_BLOCKS = 128.0;
+	private static final double SYNC_RANGE_SQ = SYNC_RANGE_BLOCKS * SYNC_RANGE_BLOCKS;
 
 	private static PlantManager instance;
 
@@ -131,15 +137,39 @@ public final class PlantManager {
 		return engine.snapshot(PLANT_ID, ++sequence);
 	}
 
+	/**
+	 * Periodische Snapshots nur an Spieler in Reichweite der Anlage (M5).
+	 * Ohne registrierte Controller (noch keine Anlage) wird an alle gesendet,
+	 * damit der Demo-Bau und Tests nicht „stumm“ bleiben.
+	 */
 	private void broadcastSnapshot() {
 		List<ServerPlayer> players = server.getPlayerList().getPlayers();
 		if (players.isEmpty()) {
 			return;
 		}
 		PlantSnapshotPayload payload = new PlantSnapshotPayload(snapshot());
+		boolean hasPlant = !formedControllers.isEmpty();
 		for (ServerPlayer player : players) {
-			ServerPlayNetworking.send(player, payload);
+			if (!hasPlant || isInSyncRange(player)) {
+				ServerPlayNetworking.send(player, payload);
+			}
 		}
+	}
+
+	private boolean isInSyncRange(ServerPlayer player) {
+		double px = player.getX();
+		double py = player.getY();
+		double pz = player.getZ();
+		for (long packed : formedControllers) {
+			BlockPos pos = BlockPos.of(packed);
+			double dx = px - (pos.getX() + 0.5);
+			double dy = py - (pos.getY() + 0.5);
+			double dz = pz - (pos.getZ() + 0.5);
+			if (dx * dx + dy * dy + dz * dz <= SYNC_RANGE_SQ) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	private void sendInitial(ServerPlayer player) {
