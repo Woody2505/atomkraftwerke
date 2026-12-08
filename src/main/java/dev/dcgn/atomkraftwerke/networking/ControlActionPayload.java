@@ -12,9 +12,15 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
 
+import java.util.Iterator;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+
 /**
- * Bedienhandlung vom Client an den Server (M4, docs/project.md Abschnitt 9.3).
- * Der Server validiert und stellt den Befehl in die Simulationswarteschlange.
+ * Bedienhandlung vom Client an den Server (M4/M5, docs/project.md Abschnitt 9.3 / 9.4).
+ * Der Server validiert Entfernung, Blocktyp, Aktion und Ratenbegrenzung und stellt den
+ * Befehl in die Simulationswarteschlange.
  */
 public record ControlActionPayload(BlockPos pos, byte action, int index, float value) implements CustomPacketPayload {
 	public static final Type<ControlActionPayload> TYPE = new Type<>(Atomkraftwerke.id("control_action"));
@@ -29,6 +35,11 @@ public record ControlActionPayload(BlockPos pos, byte action, int index, float v
 	public static final byte PRIMARY_PUMP_STOP = 6;
 	public static final byte COOLING_PUMP_START = 7;
 	public static final byte COOLING_PUMP_STOP = 8;
+
+	/** Maximale Bedienhandlungen pro Spieler und Sekunde (M5). */
+	private static final int MAX_ACTIONS_PER_SECOND = 8;
+	private static final long RATE_WINDOW_MS = 1000L;
+	private static final Map<UUID, long[]> rateBuckets = new ConcurrentHashMap<>();
 
 	public static final StreamCodec<FriendlyByteBuf, ControlActionPayload> CODEC = StreamCodec.of(
 			ControlActionPayload::write, ControlActionPayload::read);
@@ -70,12 +81,40 @@ public record ControlActionPayload(BlockPos pos, byte action, int index, float v
 		if (!(state.getBlock() instanceof dev.dcgn.atomkraftwerke.blocks.ControlDeskBlock)) {
 			return;
 		}
+		if (!allowAction(player.getUUID())) {
+			return;
+		}
 
 		ControlCommand command = toCommand(payload);
 		if (command == null) {
 			return;
 		}
 		PlantManager.get(player.server).submit(command);
+	}
+
+	/**
+	 * Einfache Token-Bucket-Ratenbegrenzung pro Spieler: höchstens
+	 * {@link #MAX_ACTIONS_PER_SECOND} Aktionen pro Sekunde.
+	 */
+	private static boolean allowAction(UUID playerId) {
+		long now = System.currentTimeMillis();
+		long[] bucket = rateBuckets.computeIfAbsent(playerId, id -> new long[]{now, 0});
+		synchronized (bucket) {
+			if (now - bucket[0] >= RATE_WINDOW_MS) {
+				bucket[0] = now;
+				bucket[1] = 0;
+			}
+			if (bucket[1] >= MAX_ACTIONS_PER_SECOND) {
+				return false;
+			}
+			bucket[1]++;
+			return true;
+		}
+	}
+
+	/** Entfernt veraltete Einträge (optional aufrufbar bei Spieler-Disconnect). */
+	public static void clearRateLimit(UUID playerId) {
+		rateBuckets.remove(playerId);
 	}
 
 	private static ControlCommand toCommand(ControlActionPayload p) {
