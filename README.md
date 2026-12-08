@@ -2,16 +2,14 @@
 
 **Eine Fabric-Mod für Minecraft Java Edition, die die Funktionsweise eines Druckwasserreaktors interaktiv und didaktisch vereinfacht simuliert.**
 
-![Status](https://img.shields.io/badge/Status-in%20Entwicklung-yellow)
+![Status](https://img.shields.io/badge/Status-MVP%20fertig-brightgreen)
 ![Minecraft](https://img.shields.io/badge/Minecraft-26.1.2-green)
 ![Loader](https://img.shields.io/badge/Loader-Fabric-blue)
 ![Java](https://img.shields.io/badge/Java-25-orange)
 ![Lizenz](https://img.shields.io/badge/Lizenz-MIT-blue)
 
-<!-- Platzhalter: Build-, Release- und Download-Badges ergänzen, sobald CI und Veröffentlichungen existieren. -->
-
 > [!NOTE]
-> Das Projekt ist **in Entwicklung**. Simulationskern, Maschinenblöcke, Monitore und Leitwarte (M1 bis M4) sind umgesetzt; Multiplayer-Feinschliff und Veröffentlichung folgen. Den aktuellen Stand und die Bedienung beschreibt [docs/umsetzung.md](docs/umsetzung.md).
+> **MVP abgeschlossen (M0–M6).** Simulationskern, Anlage, Monitore, Leitwarte, Multiplayer-Grundlage und didaktische Demo sind umgesetzt. Details und Bedienung: [docs/umsetzung.md](docs/umsetzung.md).
 
 ---
 
@@ -33,113 +31,68 @@ Die Mod entsteht im Rahmen eines **Chemie-Schulprojekts der 9. Klasse** und begl
 | Schnittstelle | Fabric API | **0.155.3+26.1.2** |
 | Sprache | Java | **25** (offizielle Mojang-Mappings) |
 | Build | Gradle (mit Fabric Loom) | Gradle **9.8.0**, Loom **1.19.6** |
-| 3D-Modelle | Blockbench | – |
-| Grafische Assets (optional) | ResourcePack.ai | optional |
+| 3D-Modelle | Blockbench / einfache JSON-Modelle | enthalten |
 | Entwicklung | Claude Code mit Claude Opus 5.5 | – |
 
-Die Mod soll **keine verpflichtenden Abhängigkeiten** zu anderen Gameplay- oder Technik-Mods haben. Texturen, Modelle und Sounds werden direkt in der Mod ausgeliefert. Ein zusätzliches Resourcepack ist nicht erforderlich.
+Die Mod hat **keine verpflichtenden Abhängigkeiten** zu anderen Gameplay- oder Technik-Mods. Texturen und Modelle sind in der Mod enthalten.
 
-## Funktionsübersicht
+## Funktionen
 
 | Bereich | Beschreibung |
 |---|---|
-| Reaktorsimulation | Vereinfachtes Modell von Kernspaltung, Kettenreaktion, Steuerstäben, Neutronenfluss, Leistung und Temperatur |
-| Drei Wasserkreisläufe | Primärkreislauf, Sekundärkreislauf und Kühlkreislauf, im Dampferzeuger thermisch gekoppelt und stofflich getrennt |
-| Energieumwandlung | Kernenergie → Wärmeenergie → mechanische Energie → elektrische Energie, mit Wirkungsgrad |
-| Physische Bildschirme | Monitore als platzierbare Blöcke, Inhalte direkt in der 3D-Welt gerendert, ohne Klick sofort sichtbar |
-| Leitwarte | Bedienkonsolen für Steuerstäbe, Pumpen, Notabschaltung und Alarmquittierung |
-| Alarmmanagement | Zentrales System mit den Stufen `NORMAL`, `INFO`, `WARNING`, `CRITICAL` und `SHUTDOWN` |
-| Störfallszenarien | Pumpenausfall, Temperaturanstieg, Notabschaltung, Nachzerfallswärme, Wiederherstellung der Kühlung |
-| Multiblock-Maschinen | Reaktordruckbehälter, Dampferzeuger, Turbine, Generator und Kühlanlagen aus mehreren Blöcken |
-| Multiplayer | Serverautoritative Simulation, alle Spieler sehen dieselben Daten |
+| Reaktorsimulation | Kernspaltung, Steuerstäbe, Neutronenfluss, Leistung, Temperatur, Nachzerfallswärme |
+| Drei Wasserkreisläufe | Primär-, Sekundär- und Kühlkreislauf, thermisch gekoppelt |
+| Energieumwandlung | Kernenergie → Wärme → mechanisch → elektrisch |
+| Physische Bildschirme | 7 Monitor-Typen, World-Space-Rendering, Monitorwände |
+| Leitwarte | Bedienpulte: Steuerstäbe, Pumpen, Notabschaltung, Alarmquittierung |
+| Alarme | `NORMAL` … `SHUTDOWN`, Anzeige auf Monitoren, Hinweis-Sound bei kritisch |
+| Störfallszenarien | Pumpenausfall, Temperaturanstieg, Notabschaltung, Nachkühlung |
+| Multiblock | Reaktordruckbehälter mit Strukturerkennung |
+| Multiplayer | Serverautoritativ, Speicherung, Reichweiten-Sync, Ratenbegrenzung |
 
 ### Bildschirmtypen
 
-1. Reaktorübersicht
-2. Reaktorkernüberwachung
-3. Primärkreislauf
-4. Sekundärkreislauf
-5. Turbine und Generator
-6. Alarm- und Warnungsübersicht
-7. Stromerzeugung
-
-## Visuelle Designphilosophie
-
-Die Mod behält die typische **Minecraft-Ästhetik** bei und stellt darin **realistische, moderne Industrieanlagen** dar: blockbasierte Architektur, technisch plausible Maschinen, eine glaubwürdige Leitwarte mit großen Wandbildschirmen und Bedienplätzen. Science-Fiction-Elemente sind bewusst ausgeschlossen.
-
-Die Bildschirme folgen einem einheitlichen industriellen Designsystem:
-
-| Element | Farbe |
-|---|---|
-| Hintergrund | Dunkles Anthrazit |
-| Panels | Dunkelgrau |
-| Akzentfarbe | Kühles Blau |
-| Haupttext | Weiß |
-| Sekundärtext | Hellgrau |
-| Normalbetrieb | Grün |
-| Warnungen | Orange |
-| Kritische Alarme | Rot |
-
-Vermieden werden übermäßige Farbverläufe, Neon-Effekte, Hologramme und unnötige Animationen.
+1. Reaktorübersicht  
+2. Reaktorkernüberwachung  
+3. Primärkreislauf  
+4. Sekundärkreislauf  
+5. Turbine und Generator  
+6. Alarm- und Warnungsübersicht  
+7. Stromerzeugung  
 
 ## Roadmap
 
 | Meilenstein | Inhalt | Status |
 |---|---|---|
-| **M0** – Projektgrundlage | Fabric-Projekt, Registrierungen, Entwicklungsumgebung | erledigt |
-| **M1** – Simulationskern | Reaktorzustand, Kernspaltungsmodell, Wärme, Kühlkreisläufe, Energieumwandlung | erledigt |
-| **M2** – Physische Maschinen | Blöcke, Block Entities, 3D-Modelle, Multiblock-Strukturen | erledigt (MVP) |
-| **M3** – Bildschirm-Rendering | Monitorblöcke, World-Space-Rendering, Dashboards, Live-Messwerte | erledigt |
-| **M4** – Leitwarte | Bedienkonsolen, Interaktionen, Alarmmanagement, Notabschaltung | erledigt (MVP) |
-| **M5** – Multiplayer | Serverzustand, Synchronisierung, Speicherung, Multiplayer-Tests | geplant |
-| **M6** – Fertigstellung | Optimierung, visuelle Überarbeitung, Tests, Videoproduktion | geplant |
+| **M0** – Projektgrundlage | Fabric-Projekt, Registrierungen | erledigt |
+| **M1** – Simulationskern | Physik, Alarme, Szenarien | erledigt |
+| **M2** – Physische Maschinen | Blöcke, Multiblock | erledigt |
+| **M3** – Bildschirm-Rendering | Monitore, Layouts | erledigt |
+| **M4** – Leitwarte | Bedienpulte, Interaktion | erledigt |
+| **M5** – Multiplayer | Sync, Persistenz, Ratenlimit | erledigt |
+| **M6** – Fertigstellung | Doku, Demo, Alarmton, Video-Basis | erledigt |
 
-Ziele, Ergebnisse, Abhängigkeiten und Abnahmekriterien je Meilenstein stehen in der [Projektspezifikation](docs/project.md#15-entwicklungs-roadmap).
-
-## Installation
-
-> [!WARNING]
-> **Es gibt noch keine Veröffentlichung.** Downloads, Release-Dateien und Installationsanleitungen folgen, sobald eine erste spielbare Version existiert.
-
-Geplanter Ablauf für Spieler (nach der ersten Veröffentlichung):
-
-1. Fabric Loader für die (noch festzulegende) Minecraft-Version installieren.
-2. Fabric API in den `mods`-Ordner legen.
-3. Die `atomkraftwerke-<version>.jar` in den `mods`-Ordner legen.
-
-Geplanter Ablauf für Entwickler:
+## Schnellstart (Entwickler)
 
 ```bash
 git clone https://github.com/Woody2505/atomkraftwerke.git
 cd atomkraftwerke
-./gradlew build       # Mod bauen
-./gradlew runClient   # Entwicklungs-Client starten
+./gradlew build
+./gradlew runClient
 ```
+
+Im Spiel: `/akw demo` baut die Demonstrationsanlage. Bedienung über die Pulte in der Leitwarte oder `/akw …` (siehe [docs/umsetzung.md](docs/umsetzung.md)).
 
 ## Entwicklungsstatus
 
 | Punkt | Stand |
 |---|---|
-| Projektdokumentation | aktuell (M0–M4) |
-| Fabric-Projekt | baut, Unit-Tests und Client-Gametest mit Screenshots |
-| Quellcode | Simulationskern, Blöcke, Multiblock, Monitore, Bedienpulte, Befehl `/akw` |
-| Assets (Texturen, Modelle, Sounds) | Texturen und Modelle vorhanden, keine Sounds |
-| Veröffentlichung | keine |
-| Minecraft-/Fabric-Version | **26.1.2** (entschieden) |
-
-Alle offenen technischen Entscheidungen sind in der [Projektspezifikation](docs/project.md#18-offene-technische-entscheidungen) gesammelt.
-
-## Beiträge
-
-Das Projekt ist ein Schulprojekt. Regeln für Beiträge von außen sind **noch nicht festgelegt**.
-
-Für die eigene Entwicklung gilt:
-
-- Änderungen orientieren sich an der [Projektspezifikation](docs/project.md).
-- Simulationslogik bleibt unabhängig vom Rendering und wird mit Unit-Tests abgesichert.
-- Neue wissenschaftliche Aussagen werden geprüft und vereinfachte Werte als solche gekennzeichnet.
-
-<!-- Platzhalter: CONTRIBUTING-Hinweise ergänzen, falls Beiträge Dritter erwünscht sind. -->
+| Projektdokumentation | aktuell (M0–M6) |
+| Fabric-Projekt | baut, Unit-Tests, Client-Gametest |
+| Quellcode | Simulation, Blöcke, Monitore, Leitwarte, Multiplayer |
+| Assets | Texturen und Modelle; Alarmton über Vanilla-Sounds |
+| Veröffentlichung | noch kein öffentliches Release (JAR lokal per `./gradlew build`) |
+| Minecraft-/Fabric-Version | **26.1.2** |
 
 ## Lizenz
 
@@ -147,8 +100,9 @@ Dieses Projekt steht unter der [MIT-Lizenz](LICENSE).
 
 ## Schulischer und didaktischer Zweck
 
-Diese Mod dient **ausschließlich der schulischen Erklärung** der Funktionsweise eines Kernkraftwerks. Sie vereinfacht reale physikalische und technische Vorgänge stark, verwendet illustrative Zahlenwerte und ersetzt weder Fachliteratur noch reale Reaktorsimulatoren. Sie vermittelt **keine** Anleitungen zum Betrieb realer kerntechnischer Anlagen.
+Diese Mod dient **ausschließlich der schulischen Erklärung** der Funktionsweise eines Kernkraftwerks. Sie vereinfacht reale Vorgänge stark und ersetzt weder Fachliteratur noch reale Reaktorsimulatoren. Sie vermittelt **keine** Anleitungen zum Betrieb realer Anlagen.
 
 ## Dokumentation
 
-Die vollständige technische Spezifikation mit wissenschaftlichen Grundlagen, Simulationsmodell, Architektur, Roadmap und Teststrategie steht in **[docs/project.md](docs/project.md)**.
+- [docs/umsetzung.md](docs/umsetzung.md) – was umgesetzt ist und wie man bedient  
+- [docs/project.md](docs/project.md) – vollständige technische Spezifikation  
