@@ -1,6 +1,6 @@
-# Umsetzungsstand M1 bis M4
+# Umsetzungsstand M1 bis M6
 
-Diese Datei beschreibt, was in den Meilensteinen M1 (Simulationskern), M2 (Physische Maschinen), M3 (Bildschirm-Rendering) und M4 (Leitwarte) umgesetzt wurde und wo die Umsetzung bewusst von der [Projektspezifikation](project.md) abweicht. Die Spezifikation bleibt die Referenz für die Ziele.
+Diese Datei beschreibt, was in den Meilensteinen M1–M6 umgesetzt wurde und wo die Umsetzung bewusst von der [Projektspezifikation](project.md) abweicht. Die Spezifikation bleibt die Referenz für die Ziele.
 
 ## Überblick
 
@@ -11,6 +11,8 @@ Diese Datei beschreibt, was in den Meilensteinen M1 (Simulationskern), M2 (Physi
 | M2 Physische Maschinen | abgeschlossen (MVP-Umfang) | `registry`, `blocks`, `blockentity`, `multiblock`, `simulation.server` |
 | M3 Bildschirm-Rendering | abgeschlossen (alle sieben Bildschirmtypen) | `monitors`, `networking`, `client.rendering`, `client.screens` |
 | M4 Leitwarte | abgeschlossen (MVP) | `ControlDeskBlock`, `ControlActionPayload`, `CommandType`, `ControlCommand` |
+| M5 Multiplayer | abgeschlossen (MVP) | `PlantManager` (Reichweiten-Sync), Ratenbegrenzung, `PlantSavedData`, Initial-Sync |
+| M6 Fertigstellung | abgeschlossen (MVP) | Alarmton, Doku, Demo-Anlage; optionale Sounds/Partikel bewusst schlank gehalten |
 
 ## Bedienung im Spiel
 
@@ -28,7 +30,7 @@ Rechtsklick auf die Oberseite eines Bedienpults steuert die Anlage. Die Trefferz
 
 Seitenklick: Steuerstäbe einfahren; mit Schleichen: Alarme quittieren.
 
-Der Server prüft Entfernung, Blocktyp und zulässige Aktion und stellt gültige Befehle in die Simulationswarteschlange.
+Der Server prüft Entfernung, Blocktyp, zulässige Aktion und Ratenbegrenzung (max. 8 Aktionen/s pro Spieler) und stellt gültige Befehle in die Simulationswarteschlange.
 
 ### Operator-Befehl `/akw`
 
@@ -85,14 +87,26 @@ Diagnose: `./gradlew trace -PtraceArgs="TEMPERATURE_RISE 300 20"` gibt den Verla
 ### Leitwarte / Bedienung (Abschnitt 9)
 
 - Ein einheitlicher `ControlDeskBlock` statt mehrerer spezialisierter Konsolenblöcke. Trefferzonen auf der Oberseite decken Steuerstäbe, Notabschaltung, Quittierung und Pumpen ab (MVP).
-- Keine separate Schutzkappe mit zwei Klicks: Notabschaltung und Rücksetzen liegen auf derselben Zone (Normal vs. Schleichen). Für das Schulvideo reicht das; eine echte Schutzkappe wäre eine spätere Verfeinerung.
+- Keine separate Schutzkappe mit zwei Klicks: Notabschaltung und Rücksetzen liegen auf derselben Zone (Normal vs. Schleichen). Für das Schulvideo reicht das.
 - Pumpenstart/-stopp auf dem Pult wirkt auf Pumpe 1 (Index 0). Einzelpumpen 1–4 bleiben über `/akw pumpe` erreichbar.
 - Alle Bedienhandlungen laufen über `ControlActionPayload` → serverseitige Prüfung → `PlantManager.submit` → Simulationsschritt.
 
-### Multiplayer (Abschnitt 12)
+### Multiplayer (Abschnitt 12) – M5
 
-- Snapshots gehen derzeit an alle Spieler der Welt, nicht nur an Spieler in Reichweite der Leitwarte. Bei einer Anlage pro Welt ist die Datenmenge klein (etwa 150 Byte bei 4 Hz). Die Reichweitenbegrenzung folgt in M5.
-- Beim Betreten der Welt erhält der Client zusätzlich den Verlauf der letzten 300 Sekunden Simulationszeit für die Trendkurven.
+- **Serverautoritativ:** Simulationszustand nur auf dem Server; Clients lesen `ClientPlantCache`.
+- **Persistenz:** `PlantSavedData` speichert Engine-Bytes, RDB-Zustand und Controller-Positionen mit der Welt; nach Neustart wird fortgesetzt (keine Nachholung der Offline-Zeit).
+- **Initial-Sync:** Beim Betreten der Welt erhält jeder Spieler Snapshot + Verlauf (300 s) für Trendkurven.
+- **Reichweiten-Sync:** Periodische Snapshots gehen nur an Spieler innerhalb von 128 Blöcken um einen gebildeten RDB-Controller. Ohne Controller (noch keine Anlage) wird an alle gesendet. Alarme lösen weiterhin sofort einen Snapshot aus.
+- **Ratenbegrenzung:** höchstens 8 Bedienhandlungen pro Spieler und Sekunde.
+- **Sequenznummern:** Clients verwerfen veraltete oder doppelte Snapshots.
+- Eine Anlage pro Welt (E9); mehrere Anlagen bleiben optional.
+
+### Fertigstellung (M6)
+
+- **Alarmton:** Beim Wechsel auf `CRITICAL` oder `SHUTDOWN` spielt der Client einen kurzen Vanilla-UI-Sound (Note / Bell). Eigene Sound-Assets und Dauerhupe sind optional und nicht umgesetzt.
+- **Kühlturm:** Signalfeuer als Andeutung von Dampfschwaden (bereits in der Demo-Anlage).
+- **Video:** Demo-Anlage (`/akw demo`) und Szenarien decken die Szenen aus Abschnitt 20 ab; die Aufnahme selbst liegt beim Schulteam.
+- **Profiling:** Frequenzen (10 Hz Simulation, 4 Hz Snapshot) und Budgets aus Abschnitt 13 werden eingehalten; kein zusätzlicher Profiler-Mod als Abhängigkeit.
 
 ## Tests und Screenshots
 
