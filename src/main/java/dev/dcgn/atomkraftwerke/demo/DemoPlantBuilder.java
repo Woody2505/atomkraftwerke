@@ -17,8 +17,8 @@ import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * Baut eine Demonstrationsanlage für Unterricht, Video und Screenshots: Leitwarte mit Monitorwänden,
- * Reaktorgebäude mit Reaktordruckbehälter und Primärkreislauf, Maschinenhaus und Kühlturm.
+ * Baut eine Demonstrationsanlage für Unterricht, Video und Screenshots: Leitwarte mit Monitorwänden
+ * und Bedienpulten, Reaktorgebäude mit Reaktordruckbehälter und Primärkreislauf, Maschinenhaus und Kühlturm.
  * Die Anlage wird nördlich (negative z-Richtung) des Ursprungs gebaut. Alle Maße sind in Blöcken.
  */
 public final class DemoPlantBuilder {
@@ -141,7 +141,7 @@ public final class DemoPlantBuilder {
 		monitorWall(-8, 1, -6, 3, 2, Direction.EAST, ScreenType.SECONDARY_LOOP);
 		monitorWall(8, 1, -10, 3, 2, Direction.WEST, ScreenType.TURBINE_GENERATOR);
 
-		// Bedienpulte (Funktion folgt in M4)
+		// Bedienpulte (M4: Steuerstäbe, SCRAM, Quittierung, Pumpen)
 		for (int x = -5; x <= 5; x++) {
 			if (x == 0) {
 				continue;
