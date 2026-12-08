@@ -11,7 +11,7 @@
 <!-- Platzhalter: Build-, Release- und Download-Badges ergänzen, sobald CI und Veröffentlichungen existieren. -->
 
 > [!NOTE]
-> Das Projekt ist **in Entwicklung**. Simulationskern, Maschinenblöcke und Monitore (M1 bis M3) sind umgesetzt; Bedienkonsolen, Multiplayer-Feinschliff und Veröffentlichung folgen. Den aktuellen Stand und die Bedienung über den Befehl `/akw` beschreibt [docs/umsetzung.md](docs/umsetzung.md).
+> Das Projekt ist **in Entwicklung**. Simulationskern, Maschinenblöcke, Monitore und Leitwarte (M1 bis M4) sind umgesetzt; Multiplayer-Feinschliff und Veröffentlichung folgen. Den aktuellen Stand und die Bedienung beschreibt [docs/umsetzung.md](docs/umsetzung.md).
 
 ---
 
@@ -39,7 +39,7 @@ Die Mod entsteht im Rahmen eines **Chemie-Schulprojekts der 9. Klasse** und begl
 
 Die Mod soll **keine verpflichtenden Abhängigkeiten** zu anderen Gameplay- oder Technik-Mods haben. Texturen, Modelle und Sounds werden direkt in der Mod ausgeliefert. Ein zusätzliches Resourcepack ist nicht erforderlich.
 
-## Funktionsübersicht (geplant)
+## Funktionsübersicht
 
 | Bereich | Beschreibung |
 |---|---|
@@ -53,7 +53,7 @@ Die Mod soll **keine verpflichtenden Abhängigkeiten** zu anderen Gameplay- oder
 | Multiblock-Maschinen | Reaktordruckbehälter, Dampferzeuger, Turbine, Generator und Kühlanlagen aus mehreren Blöcken |
 | Multiplayer | Serverautoritative Simulation, alle Spieler sehen dieselben Daten |
 
-### Geplante Bildschirmtypen
+### Bildschirmtypen
 
 1. Reaktorübersicht
 2. Reaktorkernüberwachung
@@ -90,7 +90,7 @@ Vermieden werden übermäßige Farbverläufe, Neon-Effekte, Hologramme und unnö
 | **M1** – Simulationskern | Reaktorzustand, Kernspaltungsmodell, Wärme, Kühlkreisläufe, Energieumwandlung | erledigt |
 | **M2** – Physische Maschinen | Blöcke, Block Entities, 3D-Modelle, Multiblock-Strukturen | erledigt (MVP) |
 | **M3** – Bildschirm-Rendering | Monitorblöcke, World-Space-Rendering, Dashboards, Live-Messwerte | erledigt |
-| **M4** – Leitwarte | Bedienkonsolen, Interaktionen, Alarmmanagement, Notabschaltung | geplant |
+| **M4** – Leitwarte | Bedienkonsolen, Interaktionen, Alarmmanagement, Notabschaltung | erledigt (MVP) |
 | **M5** – Multiplayer | Serverzustand, Synchronisierung, Speicherung, Multiplayer-Tests | geplant |
 | **M6** – Fertigstellung | Optimierung, visuelle Überarbeitung, Tests, Videoproduktion | geplant |
 
@@ -107,10 +107,10 @@ Geplanter Ablauf für Spieler (nach der ersten Veröffentlichung):
 2. Fabric API in den `mods`-Ordner legen.
 3. Die `atomkraftwerke-<version>.jar` in den `mods`-Ordner legen.
 
-Geplanter Ablauf für Entwickler (sobald M0 abgeschlossen ist):
+Geplanter Ablauf für Entwickler:
 
 ```bash
-git clone https://github.com/dimitrilul/atomkraftwerke.git
+git clone https://github.com/Woody2505/atomkraftwerke.git
 cd atomkraftwerke
 ./gradlew build       # Mod bauen
 ./gradlew runClient   # Entwicklungs-Client starten
@@ -120,10 +120,10 @@ cd atomkraftwerke
 
 | Punkt | Stand |
 |---|---|
-| Projektdokumentation | in Arbeit |
+| Projektdokumentation | aktuell (M0–M4) |
 | Fabric-Projekt | baut, Unit-Tests und Client-Gametest mit Screenshots |
-| Quellcode | Simulationskern, Blöcke, Multiblock, Monitore, Befehl `/akw` |
-| Assets (Texturen, Modelle, Sounds) | erste Texturen und Modelle, keine Sounds |
+| Quellcode | Simulationskern, Blöcke, Multiblock, Monitore, Bedienpulte, Befehl `/akw` |
+| Assets (Texturen, Modelle, Sounds) | Texturen und Modelle vorhanden, keine Sounds |
 | Veröffentlichung | keine |
 | Minecraft-/Fabric-Version | **26.1.2** (entschieden) |
 
